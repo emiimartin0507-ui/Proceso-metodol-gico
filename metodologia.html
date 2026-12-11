@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodología | Análisis genético y microbiota</title>
+
+<style>
+:root {
+  --green: #355b45;
+  --green-light: #e8efe8;
+  --beige: #f5f1e8;
+  --cream: #fffdf8;
+  --text: #29352d;
+  --muted: #718074;
+  --border: #dce3d8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 28px 16px;
+  background: var(--beige);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.65;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 30px 0;
+}
+
+header h1 {
+  color: var(--green);
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+header p {
+  color: var(--muted);
+  max-width: 750px;
+  margin: auto;
+}
+
+.intro {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 25px;
+}
+
+.intro strong { color: var(--green); }
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 25px 0;
+}
+
+.navigation a {
+  text-decoration: none;
+  background: var(--green-light);
+  color: var(--green);
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.navigation a:hover {
+  background: var(--green);
+  color: white;
+}
+
+.panel {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(40,60,45,.04);
+  scroll-margin-top: 20px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.num {
+  background: var(--green);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+h2 {
+  font-size: 21px;
+  margin: 0;
+  color: var(--green);
+  line-height: 1.3;
+}
+
+h3 {
+  color: var(--green);
+  font-size: 17px;
+  margin-top: 22px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin: 18px 0;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green);
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.note {
+  background: var(--green-light);
+  border-left: 4px solid var(--green);
+  padding: 14px;
+  border-radius: 0 9px 9px 0;
+  font-size: 14px;
+  margin: 18px 0;
+}
+
+.warning {
+  background: #f8f1e4;
+  border-left-color: #b58a43;
+}
+
+ul, ol { padding-left: 22px; }
+
+li { margin-bottom: 7px; }
+
+/* APARTADOS DESPLEGABLES */
+
+details {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+summary {
+  padding: 15px 17px;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--green);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+summary::after {
+  content: "+";
+  font-size: 21px;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+.detail-content {
+  padding: 0 17px 17px;
+  font-size: 14px;
+}
+
+.detail-content h4 {
+  color: var(--green);
+  margin-bottom: 5px;
+}
+
+/* RESULTADOS */
+
+.results {
+  background: var(--green);
+  color: white;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 22px;
+  scroll-margin-top: 20px;
+}
+
+.results h2, .results h3 {
+  color: white;
+}
+
+.results .card {
+  color: var(--text);
+}
+
+.results .card p {
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 25px 0;
+}
+
+@media(max-width:650px) {
+  body { padding: 18px 10px; }
+  header h1 { font-size: 27px; }
+  .panel { padding: 17px; }
+  .grid { grid-template-columns: 1fr; }
+  .navigation { gap: 7px; }
+  .navigation a { font-size: 12px; }
+}
+
+@media print {
+  body { background: white; }
+  .navigation { display: none; }
+  .panel, .results { box-shadow: none; break-inside: avoid; }
+  details .detail-content { display: block; }
+  summary::after { display: none; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <span class="tag">NUESTRO PROCEDIMIENTO</span>
+  <h1>Metodología del análisis genético y de microbiota intestinal</h1>
+  <p>
+    Un servicio que combina el estudio de variantes genéticas
+    y el análisis de la microbiota intestinal para aportar
+    información relacionada con la enfermedad renal crónica (ERC).
+  </p>
+</header>
+
+<section class="intro">
+  <strong>¿En qué consiste el servicio?</strong>
+  <p>
+    El procedimiento comienza en casa con la recogida de dos
+    muestras biológicas: saliva y heces. Posteriormente, ambas
+    muestras se analizan en el laboratorio mediante procedimientos
+    independientes y complementarios. Finalmente, se entrega
+    un informe personalizado.
+  </p>
+</section>
+
+<nav class="navigation">
+  <a href="#fase1">01. Solicitud</a>
+  <a href="#fase2">02. Transporte</a>
+  <a href="#fase3">03. Recepción</a>
+  <a href="#fase4">04. Análisis</a>
+  <a href="#fase5">05. Resultados</a>
+</nav>
+
+<!-- FASE 1 -->
+
+<section class="panel" id="fase1">
+  <div class="section-head">
+    <div class="num">1</div>
+    <div>
+      <h2>Solicitud y recepción del kit</h2>
+      <p class="hint">El proceso comienza en el domicilio del cliente.</p>
+    </div>
+  </div>
+
+  <p>
+    Una vez solicitado el servicio a través de nuestra página web,
+    recibirá en su domicilio un paquete enviado mediante
+    BioSample Logistics. Este incluirá dos kits comerciales
+    específicos para la recogida de muestras biológicas:
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">MUESTRA DE SALIVA</span>
+      <h3>Oragene·Dx</h3>
+      <p>
+        Recipiente con solución estabilizadora que permite conservar
+        el ADN humano necesario para el análisis de los polimorfismos
+        seleccionados.
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="tag">MUESTRA DE HECES</span>
+      <h3>OMNIgene·GUT</h3>
+      <p>
+        Sistema de recogida y estabilización que permite conservar
+        el material genético microbiano necesario para estudiar
+        la microbiota intestinal.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    El paquete también incluirá etiquetas identificativas con
+    un código único. Será necesario colocar el código asignado
+    en ambos kits.
+  </p>
+
+  <div class="note">
+    Ambos dispositivos incluyen las instrucciones del fabricante
+    para realizar correctamente la recogida y conservación
+    de las muestras.
+  </div>
+</section>
+
+<!-- FASE 2 -->
+
+<section class="panel" id="fase2">
+  <div class="section-head">
+    <div class="num">2</div>
+    <div>
+      <h2>Transporte y conservación de las muestras</h2>
+      <p class="hint">Dos modalidades de devolución disponibles.</p>
+    </div>
+  </div>
+
+  <p>
+    Una vez recogidas las muestras, deberá conservarlas siguiendo
+    las especificaciones de cada kit. Podrá elegir entre dos
+    modalidades de devolución:
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">MODALIDAD A</span>
+      <h3>Recogida a domicilio</h3>
+      <p>
+        El servicio de BioSample Logistics acudirá al domicilio
+        para recoger las muestras. El personal comprobará los
+        recipientes y preparará el embalaje de seguridad necesario
+        para su transporte al laboratorio.
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="tag">MODALIDAD B</span>
+      <h3>Entrega en un punto de recepción</h3>
+      <p>
+        Podrá entregar las muestras en uno de los puntos asociados
+        a BioSample Logistics. El personal recibirá los recipientes,
+        comprobará su identificación y preparará el embalaje
+        de seguridad antes del envío.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    En ambas modalidades, las muestras serán transportadas
+    al laboratorio mediante el servicio contratado. Podrá
+    consultar el estado del envío a través de un sistema
+    de seguimiento.
+  </p>
+</section>
+
+<!-- FASE 3 -->
+
+<section class="panel" id="fase3">
+  <div class="section-head">
+    <div class="num">3</div>
+    <div>
+      <h2>Recepción de las muestras en el laboratorio</h2>
+      <p class="hint">Verificación, registro y almacenamiento.</p>
+    </div>
+  </div>
+
+  <p>
+    Cuando las muestras lleguen al laboratorio, se llevarán
+    a cabo los siguientes procedimientos:
+  </p>
+
+  <ol>
+    <li>Comprobación de la identificación.</li>
+    <li>Inspección del estado de los recipientes.</li>
+    <li>Registro de las muestras en el sistema informático.</li>
+    <li>Almacenamiento temporal según el protocolo de cada dispositivo.</li>
+  </ol>
+
+  <div class="note warning">
+    <strong>Incidencias:</strong> si alguna muestra presenta
+    problemas de identificación, fugas o condiciones inadecuadas,
+    se valorará si puede aceptarse o si es necesario solicitar
+    una nueva recogida.
+  </div>
+</section>
+
+<!-- FASE 4 -->
+
+<section class="panel" id="fase4">
+  <div class="section-head">
+    <div class="num">4</div>
+    <div>
+      <h2>Análisis de las muestras en el laboratorio</h2>
+      <p class="hint">
+        Dos procedimientos independientes y complementarios.
+      </p>
+    </div>
+  </div>
+
+  <h3>A. Análisis genético de los polimorfismos</h3>
+
+  <p>
+    El objetivo es identificar los tres polimorfismos seleccionados
+    y determinar el genotipo correspondiente a cada variante.
+  </p>
+
+  <details open>
+    <summary>Paso 1. Extracción del ADN humano</summary>
+    <div class="detail-content">
+      <p>
+        Se extraerá el ADN de las células humanas presentes
+        en la saliva mediante el kit de purificación prepIT·L2P.
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 2. Cuantificación y control de calidad</summary>
+    <div class="detail-content">
+      <p>
+        Se determinarán la cantidad y la calidad del ADN extraído
+        mediante los siguientes procedimientos:
+      </p>
+      <ul>
+        <li><strong>Qubit:</strong> cuantificación fluorimétrica de ADN de doble cadena.</li>
+        <li><strong>NanoDrop:</strong> evaluación de la pureza mediante absorbancia.</li>
+        <li><strong>Controles de integridad:</strong> cuando sean necesarios.</li>
+      </ul>
+      <p>
+        Esto permite comprobar que existe suficiente ADN y evaluar
+        la presencia de posibles contaminantes que puedan interferir
+        en las pruebas posteriores.
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 3. Genotipado de los polimorfismos</summary>
+    <div class="detail-content">
+      <p>
+        Se utilizará PCR cuantitativa en tiempo real (qPCR)
+        mediante discriminación alélica con sondas fluorescentes
+        TaqMan, siempre que los ensayos estén diseñados y validados
+        para cada variante.
+      </p>
+      <p>
+        Para cada polimorfismo se emplearán sondas específicas
+        que permitan distinguir los alelos correspondientes.
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 4. Lectura e interpretación de resultados</summary>
+    <div class="detail-content">
+      <p>
+        El equipo de PCR detectará las señales fluorescentes
+        y permitirá asignar el genotipo de cada variante.
+      </p>
+      <p>Se contemplarán las siguientes posibilidades:</p>
+      <ul>
+        <li>Homocigoto para el alelo de referencia.</li>
+        <li>Heterocigoto.</li>
+        <li>Homocigoto para el alelo alternativo.</li>
+      </ul>
+      <p>
+        Los resultados se contrastarán con la evidencia científica
+        disponible para estudiar su posible relación con la
+        susceptibilidad a la ERC.
+      </p>
+    </div>
+  </details>
+
+  <h3>B. Estudio de microbiota intestinal</h3>
+
+  <p>
+    El objetivo es identificar los principales grupos bacterianos
+    presentes en el intestino y estudiar su abundancia y diversidad.
+    Para ello, se utilizará la secuenciación del gen 16S rRNA,
+    concretamente de las regiones hipervariables V3-V4.
+  </p>
+
+  <details>
+    <summary>Paso 1. Extracción de ADN microbiano</summary>
+    <div class="detail-content">
+      <p>
+        Se extraerá el ADN de los microorganismos presentes
+        en las heces mediante el kit QIAamp PowerFecal Pro DNA Kit
+        de QIAGEN.
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 2. Cuantificación y control de calidad</summary>
+    <div class="detail-content">
+      <p>
+        Se comprobarán la cantidad y la pureza del ADN extraído
+        mediante fluorimetría y espectrofotometría.
+      </p>
+      <p>
+        También se evaluará la posible presencia de inhibidores
+        que puedan interferir en la amplificación por PCR.
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 3. Amplificación del gen 16S rRNA</summary>
+    <div class="detail-content">
+      <p>
+        Se realizará una PCR convencional para amplificar
+        la región V3-V4 del gen bacteriano 16S rRNA.
+      </p>
+      <p>
+        Se utilizarán los cebadores universales 341F y 805R,
+        junto con una ADN polimerasa de alta fidelidad y los
+        reactivos necesarios para la amplificación.
+      </p>
+      <p>
+        Se incluirán controles negativos para detectar posibles
+        contaminaciones y controles positivos para comprobar
+        que la amplificación funciona correctamente.
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 4. Preparación de las librerías de secuenciación</summary>
+    <div class="detail-content">
+      <p>
+        Una vez obtenido y purificado el ADN bacteriano amplificado,
+        se prepararán las librerías necesarias para su análisis
+        mediante el equipo de secuenciación.
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 5. Secuenciación masiva (NGS)</summary>
+    <div class="detail-content">
+      <p>
+        La secuenciación se realizará mediante Illumina MiSeq,
+        utilizando lecturas paired-end de 2 × 300 pares de bases.
+        Esta técnica permite obtener numerosas secuencias de ADN
+        bacteriano de cada muestra.
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 6. Análisis bioinformático</summary>
+    <div class="detail-content">
+      <p>
+        Las secuencias obtenidas se procesarán mediante programas
+        y recursos especializados:
+      </p>
+      <ul>
+        <li><strong>FastQC:</strong> control de calidad de las secuencias.</li>
+        <li><strong>Cutadapt:</strong> eliminación de cebadores.</li>
+        <li><strong>DADA2:</strong> corrección de errores y obtención de variantes de secuencia (ASV).</li>
+        <li><strong>QIIME 2:</strong> análisis de diversidad y composición bacteriana.</li>
+        <li><strong>SILVA:</strong> identificación taxonómica mediante comparación con una base de datos de referencia.</li>
+        <li><strong>R:</strong> análisis estadístico y representación gráfica.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>Paso 7. Elaboración del perfil de microbiota</summary>
+    <div class="detail-content">
+      <p>Se estudiarán los siguientes parámetros:</p>
+      <ul>
+        <li><strong>Diversidad alfa:</strong> diversidad bacteriana dentro de cada muestra.</li>
+        <li><strong>Abundancia relativa:</strong> proporción de los diferentes grupos bacterianos identificados.</li>
+        <li><strong>Posibles alteraciones relacionadas con la ERC:</strong> interpretación de los resultados según la evidencia científica disponible.</li>
+      </ul>
+      <p>
+        Los resultados se interpretarán teniendo en cuenta
+        la evidencia científica y las limitaciones propias
+        de la técnica.
+      </p>
+    </div>
+  </details>
+</section>
+
+<!-- FASE 5 -->
+
+<section class="results" id="fase5">
+  <div class="section-head">
+    <div class="num" style="background:white;color:var(--green)">5</div>
+    <div>
+      <h2>Resultados e informe personalizado</h2>
+      <p class="hint" style="color:#e1e9e1">
+        Entrega y explicación de los resultados.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    Una vez finalizados ambos análisis, el personal de la empresa
+    se pondrá en contacto con usted para concertar una cita
+    presencial. Durante la consulta, los profesionales entregarán
+    el informe personalizado, explicarán los resultados obtenidos
+    y resolverán las dudas que puedan surgir.
+  </p>
+
+  <h3>¿Qué incluirá el informe?</h3>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Genotipado</h3>
+      <p>
+        Resultados del análisis de los tres polimorfismos seleccionados.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Perfil de microbiota</h3>
+      <p>
+        Información sobre la diversidad y la composición
+        de la microbiota intestinal.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Interpretación conjunta</h3>
+      <p>
+        Integración de los resultados genéticos y del perfil
+        de microbiota.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Asesoramiento</h3>
+      <p>
+        Orientación médica y nutricional según la situación
+        clínica y la valoración profesional.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    En función de la situación clínica, se podrán establecer
+    recomendaciones nutricionales orientadas al cuidado de
+    la salud renal y al mantenimiento de una microbiota
+    intestinal equilibrada.
+  </p>
+
+  <p>
+    Si se realiza una intervención nutricional, podrá plantearse
+    repetir el análisis de microbiota para hacer un seguimiento.
+  </p>
+</section>
+
+<div class="note warning">
+  <strong>Información importante:</strong> la interpretación
+  de los resultados no sustituye una valoración médica y no
+  permite diagnosticar ni descartar por sí sola una enfermedad
+  renal crónica.
+</div>
+
+<footer>
+  Metodología del servicio · Información descriptiva del procedimiento
+</footer>
+
+</div>
+</body>
+</html>
